@@ -11,7 +11,7 @@ public class PaymentService {
     record OrderInfo(String status) {}
 
     private final PaymentRepository repository;
-    private final RestClient orders = RestClient.create("http://localhost:8083");
+    private final RestClient orders = RestClient.create(System.getenv().getOrDefault("ORDER_URL", "http://localhost:8083"));
 
     public PaymentService(PaymentRepository repository) {
         this.repository = repository;
@@ -46,3 +46,4 @@ public class PaymentService {
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Payment not found"));
     }
 }
+

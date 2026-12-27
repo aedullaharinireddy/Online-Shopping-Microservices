@@ -11,8 +11,8 @@ import org.springframework.web.client.RestClient;
 
 @Component
 public class ServiceClient {
-    private final RestClient users = client("http://localhost:8082");
-    private final RestClient products = client("http://localhost:8081");
+    private final RestClient users = client(System.getenv().getOrDefault("USER_URL", "http://localhost:8082"));
+    private final RestClient products = client(System.getenv().getOrDefault("PRODUCT_URL", "http://localhost:8081"));
     private final CircuitBreaker userBreaker = breaker("users");
     private final CircuitBreaker productBreaker = breaker("products");
 
@@ -53,3 +53,4 @@ public class ServiceClient {
         }
     }
 }
+

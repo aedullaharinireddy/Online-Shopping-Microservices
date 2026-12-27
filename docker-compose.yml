@@ -1,0 +1,109 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-localdev}
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      retries: 20
+  rabbitmq:
+    image: rabbitmq:4-management
+    environment:
+      RABBITMQ_DEFAULT_USER: app
+      RABBITMQ_DEFAULT_PASS: app
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      retries: 20
+  discovery-server:
+    build:
+      context: .
+      args:
+        SERVICE: discovery-server
+    restart: on-failure
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx256m
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka
+    ports:
+      - "8761:8761"
+  product-service:
+    build:
+      context: .
+      args:
+        SERVICE: product-service
+    restart: on-failure
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx256m
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/productdb?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
+      DB_PASSWORD: ${DB_PASSWORD:-localdev}
+    depends_on:
+      mysql:
+        condition: service_healthy
+  user-service:
+    build:
+      context: .
+      args:
+        SERVICE: user-service
+    restart: on-failure
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx256m
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/userdb?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
+      DB_PASSWORD: ${DB_PASSWORD:-localdev}
+    depends_on:
+      mysql:
+        condition: service_healthy
+  order-service:
+    build:
+      context: .
+      args:
+        SERVICE: order-service
+    restart: on-failure
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx256m
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/orderdb?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
+      DB_PASSWORD: ${DB_PASSWORD:-localdev}
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: app
+      SPRING_RABBITMQ_PASSWORD: app
+      USER_URL: http://user-service:8082
+      PRODUCT_URL: http://product-service:8081
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+  payment-service:
+    build:
+      context: .
+      args:
+        SERVICE: payment-service
+    restart: on-failure
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx256m
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/paymentdb?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
+      DB_PASSWORD: ${DB_PASSWORD:-localdev}
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: app
+      SPRING_RABBITMQ_PASSWORD: app
+      ORDER_URL: http://order-service:8083
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+  api-gateway:
+    build:
+      context: .
+      args:
+        SERVICE: api-gateway
+    restart: on-failure
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx256m
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka
+    ports:
+      - "8080:8080"
