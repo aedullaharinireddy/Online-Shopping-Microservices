@@ -17,4 +17,4 @@ A backend built with Java 21, Spring Boot, Spring Cloud and MySQL.
 3. Run `./mvnw spring-boot:run` in each folder, starting with `discovery-server`.
 
 ## Planned
-Resilience4j, messaging and Docker Compose.
+Messaging and Docker Compose.

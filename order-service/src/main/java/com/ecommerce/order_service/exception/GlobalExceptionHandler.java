@@ -19,9 +19,16 @@ public class GlobalExceptionHandler {
         return Map.of("error", e.getMessage());
     }
 
+    @ExceptionHandler(io.github.resilience4j.circuitbreaker.CallNotPermittedException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    public Map<String, String> open(Exception e) {
+        return Map.of("error", "Circuit open, try again shortly");
+    }
+
     @ExceptionHandler(ResourceAccessException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     public Map<String, String> unavailable(ResourceAccessException e) {
         return Map.of("error", "A required service is not running");
     }
 }
+
