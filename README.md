@@ -18,5 +18,5 @@ Requires RabbitMQ running locally. Order Service sends an 'order created' messag
 2. Set the `DB_PASSWORD` environment variable to your MySQL root password.
 3. Run `./mvnw spring-boot:run` in each folder, starting with `discovery-server`.
 
-## Planned
-Docker Compose.
+## Run with Docker
+Run `docker compose up --build -d` (tested in GitHub Codespaces).
