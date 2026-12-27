@@ -1,0 +1,215 @@
+{
+  "info": {
+    "name": "Online Shopping Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('userId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "name": "01 Create user",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Harini\",\"email\":\"test{{$timestamp}}@example.com\",\"phone\":\"9876543210\"}"
+        },
+        "header": [
+          {
+            "value": "application/json",
+            "key": "Content-Type"
+          }
+        ],
+        "method": "POST",
+        "url": "http://localhost:8080/api/users"
+      }
+    },
+    {
+      "name": "02 Get users",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": "http://localhost:8080/api/users"
+      }
+    },
+    {
+      "name": "03 Update user",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Harini\",\"email\":\"test{{$timestamp}}@example.com\",\"phone\":\"9876543210\"}"
+        },
+        "header": [
+          {
+            "value": "application/json",
+            "key": "Content-Type"
+          }
+        ],
+        "method": "PUT",
+        "url": "http://localhost:8080/api/users/{{userId}}"
+      }
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('productId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "name": "04 Create product",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Laptop\",\"description\":\"Dell laptop\",\"price\":55000,\"quantity\":10}"
+        },
+        "header": [
+          {
+            "value": "application/json",
+            "key": "Content-Type"
+          }
+        ],
+        "method": "POST",
+        "url": "http://localhost:8080/api/products"
+      }
+    },
+    {
+      "name": "05 Get products",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": "http://localhost:8080/api/products"
+      }
+    },
+    {
+      "name": "06 Update product",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Laptop\",\"description\":\"Dell laptop\",\"price\":55000,\"quantity\":10}"
+        },
+        "header": [
+          {
+            "value": "application/json",
+            "key": "Content-Type"
+          }
+        ],
+        "method": "PUT",
+        "url": "http://localhost:8080/api/products/{{productId}}"
+      }
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('orderId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "name": "07 Create order",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\":{{userId}},\"productId\":{{productId}},\"quantity\":1}"
+        },
+        "header": [
+          {
+            "value": "application/json",
+            "key": "Content-Type"
+          }
+        ],
+        "method": "POST",
+        "url": "http://localhost:8080/api/orders"
+      }
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('paymentId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "name": "08 Create payment",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "raw": "{\"orderId\":{{orderId}},\"amount\":55000}"
+        },
+        "header": [
+          {
+            "value": "application/json",
+            "key": "Content-Type"
+          }
+        ],
+        "method": "POST",
+        "url": "http://localhost:8080/api/payments"
+      }
+    },
+    {
+      "name": "09 Get payment",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": "http://localhost:8080/api/payments/{{paymentId}}"
+      }
+    },
+    {
+      "name": "10 Get order (confirmed)",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": "http://localhost:8080/api/orders/{{orderId}}"
+      }
+    },
+    {
+      "name": "11 Update order status",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"SHIPPED\"}"
+        },
+        "header": [
+          {
+            "value": "application/json",
+            "key": "Content-Type"
+          }
+        ],
+        "method": "PUT",
+        "url": "http://localhost:8080/api/orders/{{orderId}}/status"
+      }
+    },
+    {
+      "name": "12 Delete product",
+      "request": {
+        "header": [],
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/products/{{productId}}"
+      }
+    },
+    {
+      "name": "13 Delete user",
+      "request": {
+        "header": [],
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/users/{{userId}}"
+      }
+    }
+  ]
+}

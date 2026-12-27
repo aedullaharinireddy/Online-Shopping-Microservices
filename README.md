@@ -20,3 +20,9 @@ Requires RabbitMQ running locally. Order Service sends an 'order created' messag
 
 ## Run with Docker
 Run `docker compose up --build -d` (tested in GitHub Codespaces).
+
+## Submission documents
+- [Architecture diagram](docs/architecture.md)
+- [Postman collection](docs/postman_collection.json)
+- [Database schema (SQL)](database/schema.sql)
+- [Screenshots](screenshots)
