@@ -14,7 +14,10 @@ public class OrderService {
 
     private final ServiceClient client;
 
-    public OrderService(OrderRepository repository, ServiceClient client) {
+    private final OrderPublisher publisher;
+
+    public OrderService(OrderRepository repository, ServiceClient client, OrderPublisher publisher) {
+        this.publisher = publisher;
         this.client = client;
         this.repository = repository;
     }
@@ -24,7 +27,9 @@ public class OrderService {
         client.reduceStock(order.getProductId(), order.getQuantity());
         order.setId(null);
         order.setStatus(OrderStatus.CREATED);
-        return repository.save(order);
+        Order saved = repository.save(order);
+        publisher.publish(saved.getId());
+        return saved;
     }
 
     public List<Order> getAll() {
@@ -42,4 +47,5 @@ public class OrderService {
         return repository.save(order);
     }
 }
+
 

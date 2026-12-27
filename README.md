@@ -11,10 +11,12 @@ A backend built with Java 21, Spring Boot, Spring Cloud and MySQL.
 | order-service | 8083 | Orders; checks the user and reduces stock |
 | payment-service | 8084 | Simulated payments; confirms orders |
 
+Requires RabbitMQ running locally. Order Service sends an 'order created' message to Payment Service.
+
 ## Run locally
 1. In MySQL, create `productdb`, `userdb`, `orderdb` and `paymentdb`.
 2. Set the `DB_PASSWORD` environment variable to your MySQL root password.
 3. Run `./mvnw spring-boot:run` in each folder, starting with `discovery-server`.
 
 ## Planned
-Messaging and Docker Compose.
+Docker Compose.
